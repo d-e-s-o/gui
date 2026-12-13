@@ -72,6 +72,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
       - run: cargo clippy --workspace --no-deps --all-targets --all-features --tests -- -A unknown_lints -D warnings
   rustdoc:
     name: Generate documentation
